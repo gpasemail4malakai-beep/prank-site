@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#main { display: none; }
+
+h1 {
+    font-size: 3em;
+    color: red;
+    animation: pop .6s infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+img {
+    max-width: 80%;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px,2px); }
+    25% { transform: translate(-2px,2px); }
+    50% { transform: translate(2px,-2px); }
+    75% { transform: translate(-2px,-2px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <h2>Loading educational content...</h2>
+    <p>Please wait...</p>
+</div>
+
+<div id="main">
+    <h1>YOU JUST GOT PRANKED!!!</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Rick_Astley_-_Never_Gonna_Give_You_Up.png">
+    <p>Never gonna give you up 😈</p>
+</div>
+
+<audio id="audio" src="https://archive.org/download/NeverGonnaGiveYouUpOriginal/Never%20Gonna%20Give%20You%20Up%20-%20Rick%20Astley.mp3"></audio>
+
+<script>
+setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+
+    document.getElementById('audio').play().catch(() => {});
+    document.body.style.animation = 'shake .2s infinite';
+}, 2000);
+</script>
+
+</body>
+</html>
